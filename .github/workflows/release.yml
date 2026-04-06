@@ -1,0 +1,57 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: validate tag
+        run: |
+          [[ "${GITHUB_REF_NAME}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+
+      - name: version
+        run: |
+          printf 'VER=%s\n' "${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.18
+
+      - name: install
+        run: bun install
+
+      - name: build
+        run: bun run build
+
+      - name: notes
+        run: |
+          python <<'PY'
+          from pathlib import Path
+          import os
+          ver = os.environ["VER"]
+          src = Path(".github/release-notes.md").read_text()
+          Path(".github/release-body.md").write_text(src.replace("{version}", ver))
+          PY
+
+      - name: checksum
+        run: |
+          sha256sum "opencode-busy-theme-v${VER}.tar.gz" | tee "opencode-busy-theme-v${VER}.sha256"
+
+      - name: publish
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: .github/release-body.md
+          files: |
+            opencode-busy-theme-v${{ env.VER }}.tar.gz
+            opencode-busy-theme-v${{ env.VER }}.sha256

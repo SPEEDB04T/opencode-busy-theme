@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a problem with the OpenCode Busy Theme plugin
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: what happened?
+      placeholder: describe the bug here
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: OpenCode version
+      description: which OpenCode version were you running?
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install method
+      description: how did you install the plugin?
+      options:
+        - manual release bundle
+        - local path in tui.json
+        - other
+    validations:
+      required: true
+
+  - type: input
+    id: path
+    attributes:
+      label: Plugin path in tui.json
+      description: what local plugin path are you using?
+      placeholder: ~/.config/opencode/vendor/opencode-busy-theme-v0.1.0/index.js
+    validations:
+      required: true
+
+  - type: input
+    id: theme
+    attributes:
+      label: Theme name selected
+      description: which bundled theme were you using?
+      placeholder: busy-default
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot if relevant
+      placeholder: paste a link or drop an image here
+    validations:
+      required: false
